@@ -1,5 +1,6 @@
 ---
 import Layout from "../layouts/Layout.astro";
+import { site } from "../data/site";
 ---
 
 <Layout title="Kontakt" description="Kontaktirajte nas za upit ili porudžbinu.">
@@ -8,14 +9,14 @@ import Layout from "../layouts/Layout.astro";
       <div>
         <h1 class="text-3xl font-bold">Kontakt</h1>
         <div class="mt-4 space-y-1 text-muted">
-          <p>Tel: +381 60 000 0000</p>
-          <p>Email: info@boskov.rs</p>
-          <p>Adresa: Ulica 1, Grad, Srbija</p>
+          <p>Tel: {site.phone}</p>
+          <p>Email: {site.email}</p>
+          <p>Adresa: {site.address}</p>
         </div>
         <div class="mt-4 overflow-hidden rounded-lg">
           <iframe
             title="Mapa lokacije"
-            src="https://www.google.com/maps?q=Beograd,Srbija&output=embed"
+            src={site.mapEmbedUrl}
             width="100%"
             height="260"
             style="border:0"
@@ -29,7 +30,7 @@ import Layout from "../layouts/Layout.astro";
         method="POST"
         class="flex flex-col gap-4"
       >
-        <input type="hidden" name="access_key" value="YOUR_WEB3FORMS_ACCESS_KEY" />
+        <input type="hidden" name="access_key" value={site.web3formsAccessKey} />
         <input type="hidden" name="subject" value="Novi upit sa sajta" />
 
         <label class="flex flex-col gap-1.5 text-sm font-semibold">
