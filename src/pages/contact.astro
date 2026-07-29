@@ -1,0 +1,78 @@
+---
+import Layout from "../layouts/Layout.astro";
+---
+
+<Layout title="Kontakt" description="Kontaktirajte nas za upit ili porudžbinu.">
+  <section class="py-8 sm:py-12">
+    <div class="container grid gap-10 md:grid-cols-2">
+      <div>
+        <h1 class="text-3xl font-bold">Kontakt</h1>
+        <div class="mt-4 space-y-1 text-muted">
+          <p>Tel: +381 60 000 0000</p>
+          <p>Email: info@boskov.rs</p>
+          <p>Adresa: Ulica 1, Grad, Srbija</p>
+        </div>
+        <div class="mt-4 overflow-hidden rounded-lg">
+          <iframe
+            title="Mapa lokacije"
+            src="https://www.google.com/maps?q=Beograd,Srbija&output=embed"
+            width="100%"
+            height="260"
+            style="border:0"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"></iframe>
+        </div>
+      </div>
+
+      <form
+        action="https://api.web3forms.com/submit"
+        method="POST"
+        class="flex flex-col gap-4"
+      >
+        <input type="hidden" name="access_key" value="YOUR_WEB3FORMS_ACCESS_KEY" />
+        <input type="hidden" name="subject" value="Novi upit sa sajta" />
+
+        <label class="flex flex-col gap-1.5 text-sm font-semibold">
+          Ime i prezime
+          <input
+            type="text"
+            name="name"
+            required
+            class="rounded-lg border border-line px-3 py-2.5 font-normal"
+          />
+        </label>
+
+        <label class="flex flex-col gap-1.5 text-sm font-semibold">
+          Email
+          <input
+            type="email"
+            name="email"
+            required
+            class="rounded-lg border border-line px-3 py-2.5 font-normal"
+          />
+        </label>
+
+        <label class="flex flex-col gap-1.5 text-sm font-semibold">
+          Telefon
+          <input
+            type="tel"
+            name="phone"
+            class="rounded-lg border border-line px-3 py-2.5 font-normal"
+          />
+        </label>
+
+        <label class="flex flex-col gap-1.5 text-sm font-semibold">
+          Poruka
+          <textarea
+            name="message"
+            rows="5"
+            required
+            class="rounded-lg border border-line px-3 py-2.5 font-normal"
+          ></textarea>
+        </label>
+
+        <button type="submit" class="btn self-start">Pošalji</button>
+      </form>
+    </div>
+  </section>
+</Layout>

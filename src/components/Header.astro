@@ -1,0 +1,27 @@
+---
+const navItems = [
+  { href: "/", label: "Početna" },
+  { href: "/products", label: "Proizvodi" },
+  { href: "/about", label: "O nama" },
+  { href: "/contact", label: "Kontakt" },
+];
+---
+
+<header class="sticky top-0 z-10 border-b border-line bg-white">
+  <div class="container flex h-16 items-center justify-between">
+    <a href="/" class="text-xl font-bold text-primary">Boškov</a>
+    <nav>
+      <ul class="flex gap-4 text-sm sm:gap-6 sm:text-base">
+        {
+          navItems.map((item) => (
+            <li>
+              <a href={item.href} class="font-medium hover:text-primary">
+                {item.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+  </div>
+</header>

@@ -1,0 +1,32 @@
+---
+import type { Product } from "../data/products";
+
+interface Props {
+  product: Product;
+}
+
+const { product } = Astro.props;
+const initials = product.name
+  .split(" ")
+  .map((w) => w[0])
+  .slice(0, 2)
+  .join("");
+---
+
+<a
+  href={`/products/${product.id}`}
+  class="block overflow-hidden rounded-lg border border-line bg-white transition-shadow hover:shadow-lg"
+>
+  <div
+    class="flex aspect-[4/3] items-center justify-center bg-alt text-4xl font-bold text-primary"
+  >
+    {initials}
+  </div>
+  <div class="p-4">
+    <h3 class="mb-1 text-[1.05rem] font-semibold">{product.name}</h3>
+    <p class="mb-1 text-sm text-muted">{product.capacityLiters} L</p>
+    <p class="font-bold text-primary">
+      {product.priceRSD.toLocaleString("sr-RS")} RSD
+    </p>
+  </div>
+</a>

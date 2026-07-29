@@ -1,0 +1,31 @@
+---
+import Layout from "../layouts/Layout.astro";
+import ProductCard from "../components/ProductCard.astro";
+import { products } from "../data/products";
+
+const featured = products.slice(0, 3);
+---
+
+<Layout title="Početna" description="Aparati za vodu — topla i hladna voda za dom i kancelariju.">
+  <section class="bg-alt py-16 text-center">
+    <div class="container">
+      <h1 class="mb-4 text-3xl font-bold sm:text-4xl">
+        Aparati za vodu za svaki prostor
+      </h1>
+      <p class="mx-auto mb-6 max-w-[560px] text-muted">
+        Pouzdani aparati za toplu i hladnu vodu — za domaćinstva, kancelarije
+        i timove svih veličina.
+      </p>
+      <a href="/products" class="btn">Pogledaj proizvode</a>
+    </div>
+  </section>
+
+  <section class="py-8 sm:py-12">
+    <div class="container">
+      <h2 class="text-2xl font-bold">Izdvojeni modeli</h2>
+      <div class="mt-6 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        {featured.map((product) => <ProductCard product={product} />)}
+      </div>
+    </div>
+  </section>
+</Layout>

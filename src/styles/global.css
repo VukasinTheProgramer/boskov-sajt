@@ -1,0 +1,20 @@
+@import "tailwindcss";
+
+@theme {
+  --color-primary: #0e7ab0;
+  --color-primary-dark: #095a85;
+  --color-alt: #f4f9fb;
+  --color-ink: #1a2530;
+  --color-muted: #5b6b76;
+  --color-line: #dce6ea;
+}
+
+@layer components {
+  .container {
+    @apply mx-auto max-w-[1180px] px-5;
+  }
+
+  .btn {
+    @apply inline-block cursor-pointer rounded-lg bg-primary px-6 py-3 font-semibold text-white no-underline hover:bg-primary-dark;
+  }
+}
